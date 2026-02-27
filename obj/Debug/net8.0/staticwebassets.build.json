@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "Hash": "R33o5/RecDTS6FrqUfM5imYIShcdjgQJUYHZ0wipk84=",
+  "Source": "FileDirectory",
+  "BasePath": "_content/FileDirectory",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "FileDirectory/wwwroot",
+      "Source": "FileDirectory",
+      "ContentRoot": "/Users/abalogun/development/FileDirectory/wwwroot/",
+      "BasePath": "_content/FileDirectory",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/Users/abalogun/development/FileDirectory/wwwroot/app.js",
+      "SourceId": "FileDirectory",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/abalogun/development/FileDirectory/wwwroot/",
+      "BasePath": "_content/FileDirectory",
+      "RelativePath": "app.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/app.js"
+    },
+    {
+      "Identity": "/Users/abalogun/development/FileDirectory/wwwroot/index.html",
+      "SourceId": "FileDirectory",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/abalogun/development/FileDirectory/wwwroot/",
+      "BasePath": "_content/FileDirectory",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/index.html"
+    },
+    {
+      "Identity": "/Users/abalogun/development/FileDirectory/wwwroot/styles.css",
+      "SourceId": "FileDirectory",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/abalogun/development/FileDirectory/wwwroot/",
+      "BasePath": "_content/FileDirectory",
+      "RelativePath": "styles.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/styles.css"
+    }
+  ]
+}

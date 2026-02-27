@@ -1,0 +1,878 @@
+/* Default Theme Colors */
+:root, [data-theme="default-theme"] {
+  --bg:           #000000;
+  --surface:      #f5f5f5;
+  --surface2:     #e8e8e8;
+  --overlay:      #909090;   /* 3.3:1 on #f5f5f5 — passes for UI component borders */
+  --text:         #ffffff;
+  --subtext:      #555555;   /* 7.2:1 on white — clear secondary labels */
+  --primary:      #cc0000;   /* red — button backgrounds, borders */
+  --primary-text: #aa0000;   /* darker red — 7.6:1 on white, safe as text */
+  --success:      #2e7d32;   /* deep green — success toasts */
+  --danger:       #c62828;   /* deep red — errors and destructive actions */
+  --highlight:    #a05c00;   /* dark amber — 5.7:1 on white, icons + search marks */
+  --radius:       4px;
+  --shadow:       0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Rose Theme Colors */
+[data-theme="rose-theme"] {
+  --bg:           #ff69b4;
+  --surface:      #1e0f1a;
+  --surface2:     #2d1624;
+  --overlay:      #9e4882; 
+  --text:         #fce4ec;
+  --subtext:      #ffc0cb; 
+  --primary:      #e91e8c;
+  --primary-text: #ff90d8;
+  --success:      #ad1457;
+  --danger:       #ff0000;
+  --highlight:    #f8bbd0;
+  --radius:       14px;
+  --shadow:       0 20px 60px rgba(233, 30, 140, 0.18);
+}
+
+/* Ocean Theme Colors */
+[data-theme="ocean-theme"] {
+  --bg:           #060e1a;
+  --surface:      #0c1830;
+  --surface2:     #152540;
+  --overlay:      #2d6aaa; 
+  --text:         #e8f4fd;
+  --subtext:      #8bbfe8;
+  --primary:      #1e90ff; 
+  --primary-text: #70c0ff;  
+  --success:      #26c6da; 
+  --danger:       #ef5350;  
+  --highlight:    #ffd54f; 
+  --radius:       12px;
+  --shadow:       0 20px 60px rgba(30, 144, 255, 0.15);
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Font Awesome icon styles */
+.fbc-icon .fa-solid { font-size: 1rem; }
+.icon-folder  { color: var(--highlight); }
+.icon-file    { color: var(--subtext); }
+.fa-file-pdf    { color: #f38ba8; }
+.fa-file-word   { color: #89b4fa; }
+.fa-file-excel  { color: #a6e3a1; }
+.fa-file-image  { color: #cba6f7; }
+.fa-file-video  { color: #fab387; }
+.fa-file-audio  { color: #f9e2af; }
+.fa-file-code   { color: #89dceb; }
+.fa-file-zipper { color: #a6adc8; }
+
+/*
+ * Default theme surface/bg mismatch fixes.
+ *
+ * The default theme is a hybrid: --surface is light (#f5f5f5) but --bg is
+ * black and --text is white. This works for the main file-browser (light
+ * surface, dark text via subtext overrides), but breaks in panels that mix
+ * the two:
+ *
+ *  • .md-panel uses --surface (light) → --text (#fff) is invisible → make text dark
+ *  • .fp-panel / #ctx-menu / .fb-theme-menu use --bg (black) → --subtext (#555) is
+ *    invisible → lift subtext to a soft white
+ */
+[data-theme="default-theme"] .md-panel {
+  --text:    #1a1a1a;
+  --subtext: #555555;
+}
+
+[data-theme="default-theme"] .fp-panel,
+[data-theme="default-theme"] #ctx-menu,
+[data-theme="default-theme"] .fb-theme-menu {
+  --subtext: #c8c8c8;
+}
+
+/* File-type icon overrides */
+[data-theme="default-theme"] .fa-file-pdf    { color: #c62828; }
+[data-theme="default-theme"] .fa-file-word   { color: #1565c0; }
+[data-theme="default-theme"] .fa-file-excel  { color: #2e7d32; }
+[data-theme="default-theme"] .fa-file-image  { color: #6a1b9a; }
+[data-theme="default-theme"] .fa-file-video  { color: #e65100; }
+[data-theme="default-theme"] .fa-file-audio  { color: #bf360c; }
+[data-theme="default-theme"] .fa-file-code   { color: #006064; }
+[data-theme="default-theme"] .fa-file-zipper { color: #37474f; }
+
+/* Inline icons */
+.fb-stats .fa-solid,
+.fb-breadcrumbs .fa-solid,
+.fb-title .fa-solid,
+.fb-new-folder-btn .fa-solid,
+.fb-upload-btn .fa-solid,
+.fb-drop-overlay .fa-solid,
+.fb-error-row .fa-solid { font-size: .9rem; }
+
+/* Breadcrumb chevron separator */
+.bc-sep .fa-solid { font-size: .65rem; color: var(--overlay); }
+
+/* content icons */
+.hero-icon .fa-solid { font-size: 4rem; color: var(--highlight); }
+.btn-primary .fa-solid { font-size: .9rem; }
+.feature-list .fa-solid { width: 1.1em; color: var(--primary-text); }
+.ctx-item .fa-solid { width: 1.2em; }
+
+/* Landing page hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--overlay);
+    border-radius: var(--radius);
+    padding: 3rem 2.5rem;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-icon { margin-bottom: 1rem; }
+  .hero-card h1 { font-size: 2rem; font-weight: 700; margin-bottom: .5rem; }
+  .hero-sub { color: var(--subtext); margin-bottom: 2rem; }
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: .75rem 2rem;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+
+  &:hover  { opacity: .88; transform: translateY(-1px); }
+  &:active { transform: translateY(0); }
+}
+
+.feature-list {
+  list-style: none;
+  margin-top: 2rem;
+  text-align: left;
+  display: grid;
+  gap: .5rem;
+  color: var(--subtext);
+  font-size: .9rem;
+
+  li::before { content: ''; }
+}
+
+/* Dialog element */
+dialog.fb-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  display: none;
+  width: min(92vw, 1100px);
+  height: min(88vh, 860px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  flex-direction: column;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.fb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 1.25rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--overlay);
+  flex-shrink: 0;
+  color: var(--subtext);
+}
+
+.fb-title { font-weight: 700; font-size: 1.05rem; }
+
+.fb-close {
+  background: none;
+  border: none;
+  color: var(--subtext);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: .25rem .5rem;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background .15s, color .15s;
+
+  &:hover { background: var(--overlay); color: var(--text); }
+}
+
+.fb-toolbar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--overlay);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.fb-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.bc-btn {
+  background: none;
+  border: none;
+  color: var(--primary-text);
+  cursor: pointer;
+  font-size: .85rem;
+  padding: .25rem .4rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  transition: background .12s;
+
+  &:hover { background: var(--surface2); }
+}
+
+.bc-sep { color: var(--subtext); font-size: .8rem; }
+
+.fb-search-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fb-search {
+  background: var(--surface2);
+  border: 1px solid var(--overlay);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: .875rem;
+  padding: .4rem .75rem;
+  width: 220px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+
+  &::placeholder { color: var(--subtext); }
+  &:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(137, 180, 250, .2);
+  }
+}
+
+/* Shared styles for all toolbar action buttons */
+.fb-new-folder-btn,
+.fb-upload-btn {
+  background: var(--surface2);
+  border: 1px solid var(--overlay);
+  color: var(--text);
+  font-size: .85rem;
+  padding: .4rem .85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s;
+  color: var(--subtext);
+
+  &:hover { background: var(--overlay); }
+}
+
+.fb-stats {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--overlay);
+  font-size: .8rem;
+  color: var(--subtext);
+  flex-shrink: 0;
+  min-height: 32px;
+}
+
+.stat-sep { color: var(--overlay); }
+
+.fb-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--surface);
+}
+
+.fb-drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border: 2px dashed var(--primary);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--primary-text);
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+
+  &.active { opacity: 1; pointer-events: all; }
+}
+
+.fb-list-header {
+  display: grid;
+  grid-template-columns: 32px 1fr 90px 165px 75px;
+  gap: 0;
+  padding: .45rem 1rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--overlay);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--subtext);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  flex-shrink: 0;
+  user-select: none;
+
+  .sortable {
+    cursor: pointer;
+    transition: color .12s;
+
+    &:hover { color: var(--text); }
+  }
+
+  [data-dir="asc"]::after  { content: ' ▲'; color: var(--primary-text); }
+  [data-dir="desc"]::after { content: ' ▼'; color: var(--primary-text); }
+}
+
+.fb-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  transition: opacity .15s;
+  scrollbar-width: thin;
+  scrollbar-color: var(--overlay) transparent;
+
+  &::-webkit-scrollbar       { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: var(--overlay); border-radius: 3px; }
+}
+
+.fb-entry {
+  display: grid;
+  grid-template-columns: 32px 1fr 90px 165px 75px;
+  align-items: center;
+  padding: .45rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: background .1s;
+  outline: none;
+  color: var(--subtext);
+
+  &:hover, &:focus { background: var(--surface2); }
+  &:focus { box-shadow: inset 2px 0 0 var(--primary); }
+  &.directory {
+    .fbc-name { color: var(--primary-text); font-weight: 500; }
+  }
+}
+
+.fbc-icon { font-size: 1rem; }
+.fbc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fbc-size, .fbc-date, .fbc-type { font-size: .8rem; color: var(--subtext); }
+
+mark {
+  background: rgba(249, 226, 175, .35);
+  color: var(--highlight);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.fb-empty, .fb-loading {
+  padding: 3rem;
+  text-align: center;
+  color: var(--subtext);
+}
+
+.fb-error-row {
+  padding: 1.5rem 1rem;
+  color: var(--danger);
+  list-style: none;
+}
+
+.fb-theme-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fb-theme-toggle {
+  background: none;
+  border: none;
+  color: var(--subtext);
+  cursor: pointer;
+  padding: .3rem .55rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: 1rem;
+  transition: background .12s, color .12s;
+
+  &:hover { background: var(--overlay); color: var(--text); }
+}
+
+.fb-theme-label {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.fb-theme-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--bg);
+  border: 1px solid var(--overlay);
+  border-radius: var(--radius);
+  padding: 5px 0;
+  min-width: 140px;
+  box-shadow: var(--shadow);
+  z-index: 5000;
+  display: none; 
+
+  &.open { display: block; }
+}
+
+.theme-opt {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: 100%;
+  padding: .5rem 1rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: .875rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .1s;
+
+  &:hover { background: var(--surface2); }
+  &--active { font-weight: 600; }
+}
+.t-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,.2);
+  
+  &.default-theme { background: linear-gradient(135deg, #ffffff 50%, #cc0000 50%); border: 1px solid #909090; }
+  &.rose-theme    { background: #e91e8c; }
+  &.ocean-theme   { background: #1e90ff; }
+}
+
+.hero-theme-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  margin-top: 1.5rem;
+  font-size: .8rem;
+  color: var(--subtext);
+  flex-wrap: wrap;
+
+  .theme-opt {
+    display: inline-flex;
+    width: auto;
+    padding: .3rem .75rem;
+    border: 1px solid var(--subtext);
+    border-radius: 99px;
+    font-size: .8rem;
+    gap: .4rem;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+}
+
+/* ── Per-theme button colours ───────────────────────────────────────────────
+   Each option uses ITS OWN palette for hover and active states so the correct
+   colour shows regardless of which theme is currently active.               */
+
+/* Default — red */
+.theme-opt[data-theme="default-theme"]:hover {
+  background: rgba(204, 0, 0, 0.12);
+  color: #cc0000;
+}
+.theme-opt[data-theme="default-theme"].theme-opt--active {
+  background: #cc0000;
+  color: #fff;
+}
+.hero-theme-bar .theme-opt[data-theme="default-theme"]:hover,
+.hero-theme-bar .theme-opt[data-theme="default-theme"].theme-opt--active {
+  border-color: #cc0000;
+}
+
+/* Rose — pink */
+.theme-opt[data-theme="rose-theme"]:hover {
+  background: rgba(233, 30, 140, 0.14);
+  color: #e91e8c;
+}
+.theme-opt[data-theme="rose-theme"].theme-opt--active {
+  background: #e91e8c;
+  color: #fff;
+}
+.hero-theme-bar .theme-opt[data-theme="rose-theme"]:hover,
+.hero-theme-bar .theme-opt[data-theme="rose-theme"].theme-opt--active {
+  border-color: #e91e8c;
+}
+
+/* Ocean — blue */
+.theme-opt[data-theme="ocean-theme"]:hover {
+  background: rgba(30, 144, 255, 0.14);
+  color: #1e90ff;
+}
+.theme-opt[data-theme="ocean-theme"].theme-opt--active {
+  background: rgba(30, 144, 255, 0.22);
+  color: #1e90ff;
+}
+.hero-theme-bar .theme-opt[data-theme="ocean-theme"]:hover,
+.hero-theme-bar .theme-opt[data-theme="ocean-theme"].theme-opt--active {
+  border-color: #1e90ff;
+}
+
+#ctx-menu {
+  position: fixed;
+  background: var(--bg);
+  border: 1px solid var(--overlay);
+  border-radius: 8px;
+  padding: 4px 0;
+  min-width: 170px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .55);
+  z-index: 9999;
+  display: none;
+}
+
+.ctx-item {
+  display: block;
+  width: 100%;
+  padding: .5rem 1rem;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: .875rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .1s;
+
+  &:hover { background: var(--overlay); }
+  &.danger { color: var(--danger); }
+}
+
+.fp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.fp-panel {
+  background: var(--bg);
+  border: 1px solid var(--overlay);
+  border-radius: var(--radius);
+  width: min(480px, 90vw);
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.fp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .9rem 1.25rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--overlay);
+  flex-shrink: 0;
+}
+
+.fp-title { font-weight: 600; font-size: .95rem; }
+
+.fp-cancel {
+  background: none;
+  border: none;
+  color: var(--subtext);
+  cursor: pointer;
+  padding: .25rem .5rem;
+  border-radius: 6px;
+  transition: background .12s, color .12s;
+
+  &:hover { background: var(--overlay); color: var(--text); }
+}
+
+.fp-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  padding: .5rem 1rem;
+  border-bottom: 1px solid var(--overlay);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.fp-bc-btn {
+  background: none;
+  border: none;
+  color: var(--primary-text);
+  cursor: pointer;
+  font-size: .8rem;
+  padding: .2rem .4rem;
+  border-radius: 4px;
+  transition: background .1s;
+  color: var(--text);
+
+  &:hover { background: var(--overlay); color: var(--text); }
+}
+
+.fp-bc-sep .fa-solid { font-size: .6rem; color: var(--overlay); }
+
+.fp-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--overlay) transparent;
+  transition: opacity .15s;
+}
+
+.fp-folder {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .6rem 1.25rem;
+  cursor: pointer;
+  transition: background .1s;
+  color: var(--subtext);
+
+  &:hover { background: var(--overlay); }
+}
+
+.fp-folder-name { flex: 1; font-size: .9rem; }
+.fp-folder-arrow { color: var(--subtext); font-size: .7rem; }
+.fp-empty { padding: 2rem; text-align: center; color: var(--subtext); font-size: .85rem; }
+.fp-error { padding: 1rem 1.25rem; color: var(--danger); }
+
+/* Footer with current destination and confirm button */
+.fp-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1.25rem;
+  border-top: 1px solid var(--overlay);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.fp-current-label {
+  flex: 1;
+  font-size: .8rem;
+  color: var(--subtext);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fp-current-path { color: var(--text); }
+
+.fp-confirm {
+  background: var(--primary);
+  color: var(--surface);
+  border: none;
+  border-radius: 8px;
+  padding: .45rem 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity .15s;
+
+  &:hover { background: var(--overlay); color: var(--text); }
+  .fa-solid { font-size: .8rem; }
+}
+
+/* ModalDialog — themed confirm / prompt overlay */
+.md-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.60);
+  backdrop-filter: blur(3px);
+  display: none; 
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  padding: 1rem;
+}
+
+.md-panel {
+  background: var(--surface);
+  border: 1px solid var(--overlay);
+  border-radius: var(--radius);
+  width: min(420px, 100%);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: md-pop-in .15s ease;
+}
+
+@keyframes md-pop-in {
+  from { opacity: 0; transform: scale(.95) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1)  translateY(0); }
+}
+
+.md-header {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 1rem 1.25rem .75rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--overlay);
+}
+
+.md-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  flex: 1;
+}
+
+.md-icon-danger { color: var(--danger);  font-size: 1.1rem; }
+.md-icon-info   { color: var(--primary-text); font-size: 1.1rem; }
+
+.md-body {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.md-message {
+  font-size: .9rem;
+  color: var(--subtext);
+  line-height: 1.5;
+}
+
+.md-input {
+  background: var(--surface2);
+  border: 1px solid var(--overlay);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: .9rem;
+  font-family: inherit;
+  padding: .5rem .85rem;
+  outline: none;
+  width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+
+  &::placeholder { color: var(--subtext); }
+  &:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+}
+
+.md-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: .6rem;
+  padding: .75rem 1.25rem 1rem;
+  border-top: 1px solid var(--overlay);
+  background: var(--surface2);
+}
+
+.md-btn {
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  padding: .45rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: opacity .15s, background .15s;
+}
+
+.md-btn-cancel {
+  background: transparent;
+  border: 1px solid var(--overlay);
+  color: var(--subtext);
+  &:hover { background: var(--overlay); color: var(--text); }
+}
+
+.md-btn-action {
+  background: var(--primary);
+  color: var(--surface);
+
+  &:hover { opacity: .85; }
+
+  &.danger {
+    background: var(--danger);
+    color: #fff;
+    &:hover { opacity: .85; }
+  }
+}
+
+/* Toast notifications */
+.fb-toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--surface2);
+  border: 1px solid var(--overlay);
+  color: var(--text);
+  padding: .75rem 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: .875rem;
+  z-index: 99999;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .2s, transform .2s;
+  border: 3px solid var(--success);
+  max-width: 340px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  &.error { border-color: var(--danger); }
+  &.visible { opacity: 1; transform: translateY(0); }
+}

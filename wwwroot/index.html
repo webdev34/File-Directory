@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Directory</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="hero">
+    <div class="hero--card">
+      <div class="hero-icon"><i class="fa-solid fa-folder-open"></i></div>
+      <h1>File Directory</h1>
+      <p class="hero-sub">Browse, search, and manage files on the server.</p>
+
+      <button class="btn-primary" data-open-browser>
+        <i class="fa-solid fa-folder-open"></i> Browse Files
+      </button>
+
+      <ul class="feature-list">
+        <li><i class="fa-solid fa-magnifying-glass"></i> Recursive search</li>
+        <li><i class="fa-solid fa-upload"></i> Upload &amp; <i class="fa-solid fa-download"></i> Download</li>
+        <li><i class="fa-solid fa-pen"></i> Rename · <i class="fa-solid fa-copy"></i> Copy · <i class="fa-solid fa-scissors"></i> Move · <i class="fa-solid fa-trash"></i> Delete</li>
+      </ul>
+
+      <div class="hero-theme-bar">
+        <span>Theme:</span>
+        <button class="theme-opt" data-theme="default-theme"><span class="t-dot default-theme"></span> Default</button>
+        <button class="theme-opt" data-theme="rose-theme"><span class="t-dot rose-theme"></span> Rose</button>
+        <button class="theme-opt" data-theme="ocean-theme"><span class="t-dot ocean-theme"></span> Ocean</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

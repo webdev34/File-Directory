@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/abalogun/development/FileDirectory/wwwroot/app.js",
+      "PackagePath": "staticwebassets/app.js"
+    },
+    {
+      "Id": "/Users/abalogun/development/FileDirectory/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "/Users/abalogun/development/FileDirectory/wwwroot/styles.css",
+      "PackagePath": "staticwebassets/styles.css"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.FileDirectory.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.FileDirectory.props",
+      "PackagePath": "build\\FileDirectory.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.FileDirectory.props",
+      "PackagePath": "buildMultiTargeting\\FileDirectory.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.FileDirectory.props",
+      "PackagePath": "buildTransitive\\FileDirectory.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
