@@ -120,7 +120,4 @@ dotnet publish -c Release -o ./publish
 ---
 
 ## Notes
-
-- CORS is open (`AllowAnyOrigin`) for development convenience. Lock it down before deploying publicly.
 - Delete is permanent — there is no undo or recycle bin.
-- Upload overwrites files with the same name silently; move/copy do not.
